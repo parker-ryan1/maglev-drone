@@ -1,0 +1,50 @@
+partdown 2
+part "Gimbal ring" {
+  material "PETG"
+  color "#2f6fed"
+  made by print
+  or made by machine, material "6061-T6"
+
+  param width: length = 16 in 14..18 "Height of the ring"
+  sketch ring_plan on xy(-8) { band = circle(r: 90) }
+  band = extrude(ring_plan, width)
+  // Thick pad that the duct's servo screws to.
+  sketch pad_plan on xy(-10) { pad = rect(38, 32, center: [-5.7, 76], corner: [0, 0, 3, 3]) }
+  pad = extrude(pad_plan, 20)
+  // Boss turned by the pylon's servo.
+  sketch drive_plan on yz { boss = circle(d: 14) }
+  drive_boss = extrude(drive_plan, 92)
+  // Boss that holds the far pivot screw.
+  frame idle_plane = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  sketch idle_plan on idle_plane { boss = circle(d: 14) }
+  idle_boss = extrude(idle_plan, 98)
+  sketch idle_tip_plan on idle_plane { boss = circle(d: 7.5) }
+  idle_tip = extrude(idle_tip_plan, 104)
+  // Boss with the bearing for the duct's front pivot.
+  sketch front_plan on xz { boss = circle(d: 15.5) }
+  front_boss = extrude(front_plan, 94)
+  sketch bore_plan on xy { bore = circle(r: 83) }
+  bore = cut(bore_plan)
+  // Socket for the servo's splined horn.
+  sketch spline_plan on yz(93) { hole = circle(d: 5) }
+  spline_socket = cut(spline_plan, depth: 3.6)
+  sketch idle_screw_plan on idle_plane { hole = circle(d: 5) }
+  idle_screw = cut(idle_screw_plan, depth: 30, from: -110)
+  sketch idle_head_plan on idle_plane { hole = circle(d: 9.5) }
+  idle_head = cut(idle_head_plan, depth: 17, from: -87)
+  sketch bearing_plan on xz(95) { hole = circle(d: 10.1) }
+  bearing_pocket = cut(bearing_plan, depth: 5.1)
+  sketch front_screw_plan on xz(95) { hole = circle(d: 7) }
+  front_screw = cut(front_screw_plan, depth: 20)
+  // The servo's gearbox end reaches in through this window.
+  frame back_plane = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch window_plan on back_plane { window = rect(23.4, 12.6, center: [-5.7, 0]) }
+  servo_window = cut(window_plan, depth: 30, from: -100)
+  sketch ear_plan on back_plane { holes = repeat(circle(d: 1.7), at: [[-19.6, 0], [8.2, 0]]) }
+  ear_holes = cut(ear_plan, depth: 7, from: -92.5)
+  frame drive_pivot = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame duct_pivot = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame servo_seat = place(origin: [0, 92, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame front_bearing = place(origin: [0, -89.9, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame idle_screw_seat = place(origin: [-87, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+}

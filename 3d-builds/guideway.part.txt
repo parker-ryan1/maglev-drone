@@ -1,0 +1,16 @@
+partdown 2
+part "Guideway plate" {
+  material "6061-T6"
+  color "#c3c9d1"
+  made by waterjet then drill
+  param length: length = 800 in 600..1200 "Length"
+  param width: length = 600 in 500..1000 "Width"
+  param thick: length = 6 in 5..10 "Thickness"
+  // The spinning magnets drive currents in this plate, and those lift the craft.
+  sketch plan on xy { plate = rect(length, width, corner: 30) }
+  plate = extrude(plan, thick)
+  let posts = [[length / 2 - 40, width / 2 - 16], [0, width / 2 - 16], [-length / 2 + 40, width / 2 - 16], [-length / 2 + 40, -width / 2 + 16], [0, -width / 2 + 16], [length / 2 - 40, -width / 2 + 16], [length / 2 - 16, 0], [-length / 2 + 16, 0]]
+  post_holes = hole(plate.top, at: posts, d: 5.5)
+  edge = chamfer(edges(plate.top, plate.sides), 1)
+  frame hover = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+}

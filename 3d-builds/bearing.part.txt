@@ -1,0 +1,10 @@
+partdown 2
+part "Pivot bearing" {
+  mass 1.2 g
+  color "#c9ced6"
+  bought
+  designation "MR105ZZ 5x10x4 ball bearing"
+  sketch plan on xy { ring = circle(d: 10) - circle(d: 5) }
+  ring = extrude(plan, 4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

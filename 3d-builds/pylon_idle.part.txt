@@ -1,0 +1,30 @@
+partdown 2
+part "Idle pylon" {
+  material "PETG"
+  color "#ff6b2c"
+  made by print
+  or made by print(process: "SLS"), material "PA12"
+
+  // Swept fin that carries one end of the gimbal's pivot.
+  sketch side_view on xz {
+    fin = path([104, 46], line([163, 46]), line([163, 47.5]), arc([122, 86], through: [147, 69]), line([110, 86]), arc([104, 80], center: [110, 80], way: ccw))
+  }
+  fin = extrude(side_view, 40, both: true)
+  // Tapered to a tail, seen from above.
+  sketch plan on xy(40) {
+    outline = path([100, -20], line([124, -20]), arc([164, -6], through: [146, -16]), line([164, 6]), arc([124, 20], through: [146, 16]), line([100, 20]))
+  }
+  taper = cut(plan, outside: true)
+  soft_top = fillet(edges(fin.sides.near([140, 0, 74.5]), taper), 3)
+  // Bearing for the far end of the pivot.
+  sketch bearing_plan on yz(108.1) { pocket = circle(d: 10.1, center: [0, 72]) }
+  bearing_pocket = cut(bearing_plan, depth: 6)
+  sketch screw_plan on yz(119) { hole = circle(d: 7, center: [0, 72]) }
+  screw_room = cut(screw_plan, depth: 16)
+  sketch wire_plan on xy(60) { hole = circle(d: 6, center: [119, -7]) }
+  wire_way = cut(wire_plan, depth: 20)
+  frame bearing_seat = place(origin: [108.1, 0, 72], z: [-1, 0, 0], x: [0, 1, 0])
+  sketch insert_plan on xy(53) { holes = repeat(circle(d: 4.2), at: [[112, 14], [112, -14], [148, 0]]) }
+  insert_holes = cut(insert_plan, depth: 10)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 2
+part "Bumper" {
+  material "Silicone" (density: 0.00115 g/mm3)
+  color "#ff6b2c"
+  bought
+  designation "Soft half-round silicone edge strip 7 x 5 mm, 1.15 m, self-adhesive"
+  sketch section on xz { strip = path([180, 30.5], arc([180, 37.5], through: [185, 34])) }
+  strip = revolve(section, axis: y)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

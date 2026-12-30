@@ -1,0 +1,16 @@
+partdown 2
+part "Pivot screw" {
+  material "304 stainless"
+  color "#c9ced6"
+  bought
+  designation "ISO 7380 M5 x {length}"
+  param length: length = 25 in 16..40 "Length"
+  // Head points along +Z.
+  sketch head_plan on xy { head = circle(d: 9.2) }
+  head = extrude(head_plan, 2.75)
+  soft = fillet(edges(head.top, head.sides), 1.5)
+  socket = hole(head.top, at: [0, 0], d: 3.4, depth: 1.6)
+  sketch shank_plan on xy { shank = circle(d: 4.95) }
+  shank = extrude(shank_plan, length, down: true)
+  frame under_head = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

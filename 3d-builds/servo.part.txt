@@ -1,0 +1,19 @@
+partdown 2
+part "Tilt servo" {
+  mass 13.4 g
+  color "#1f4fb5"
+  bought
+  designation "MG90S metal-gear micro servo"
+  sketch body_plan on xy { body = rect(22.8, 12.2, center: [-5.7, 0], corner: 0.6) }
+  body = extrude(body_plan, 22.5)
+  sketch ear_plan on xy(15.5) { ears = rect(32.2, 12, center: [-5.7, 0], corner: 1) - repeat(circle(d: 2.2), at: [[-19.6, 0], [8.2, 0]]) }
+  ears = extrude(ear_plan, 2.5)
+  sketch gear_plan on xy(22) { boss = circle(d: 11.6) + circle(d: 6, center: [-6.5, 0]) }
+  gearbox = extrude(gear_plan, 4.5)
+  sketch spline_plan on xy(26) { spline = circle(d: 4.8) }
+  spline = extrude(spline_plan, 3.7)
+  color spline.sides "#d4a94e"
+  color spline.top "#d4a94e"
+  frame ear_front = place(origin: [0, 0, 18], z: [0, 0, 1], x: [1, 0, 0])
+  frame ear_back = place(origin: [0, 0, 15.5], z: [0, 0, 1], x: [1, 0, 0])
+}

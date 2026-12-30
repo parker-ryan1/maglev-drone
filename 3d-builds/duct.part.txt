@@ -1,0 +1,39 @@
+partdown 2
+part "Fan duct" {
+  material "PETG"
+  color "#2b3440"
+  made by print
+  or made by print(process: "SLS"), material "PA12"
+
+  // Duct wall with a flared inlet lip.
+  sketch wall_section on xz {
+    wall = path([72, -20], line([76, -20]), line([76, 6]), spline([[77, 11], [78.5, 14]]), line([78.5, 18]), line([75, 18]), spline([[73, 12], [72, 4]]))
+  }
+  wall = revolve(wall_section, axis: y)
+  // Flat guard under the fan, which also carries the motor. Gaps stay under 10 mm.
+  sketch guard_plan on xy(-20) {
+    guard = circle(r: 17) + circle(r: 26.8) - circle(r: 25.2) + (circle(r: 35.8) - circle(r: 34.2)) + (circle(r: 44.8) - circle(r: 43.2)) + (circle(r: 53.8) - circle(r: 52.2)) + (circle(r: 62.8) - circle(r: 61.2)) + spin(rect(60, 2.4, center: [43, 0]), count: 6)
+  }
+  guard = extrude(guard_plan, 3)
+  sketch seat_plan on xy(-17.5) { seat = circle(r: 15) }
+  motor_seat = extrude(seat_plan, 1.5)
+  sketch motor_holes_plan on xy(-15) { holes = repeat(circle(d: 3.4), at: ring(center: [0, 0], d: 16, count: 4)) + circle(d: 6) }
+  motor_holes = cut(motor_holes_plan, depth: 8)
+  // Pivot bosses at the back and the front.
+  frame back_plane = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch back_plan on back_plane { boss = circle(d: 14) }
+  back_boss = extrude(back_plan, 8, from: 74)
+  sketch front_plan on xz { boss = circle(d: 14) }
+  front_boss = extrude(front_plan, 8, from: 74)
+  sketch spline_plan on back_plane { hole = circle(d: 5) }
+  spline_socket = cut(spline_plan, depth: 3.6, from: -83)
+  sketch front_hole_plan on xz(83) { hole = circle(d: 5) }
+  front_insert = cut(front_hole_plan, depth: 9)
+  sketch top_holes_plan on xy(19) { holes = repeat(circle(d: 2.1), at: ring(center: [0, 0], d: 153.6, count: 6, start: 30 deg)) }
+  guard_screw_holes = cut(top_holes_plan, depth: 9)
+  frame pivot = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame motor_face = place(origin: [0, 0, -16], z: [0, 0, 1], x: [1, 0, 0])
+  frame fan_axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame rim = place(origin: [0, 0, 18], z: [0, 0, 1], x: [1, 0, 0])
+  frame front_screw = place(origin: [0, -99.6, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

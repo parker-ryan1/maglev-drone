@@ -1,0 +1,10 @@
+partdown 2
+part "Rotor magnet" {
+  material "Neodymium N52" (density: 0.0075 g/mm3)
+  color "#dfe3e8"
+  bought
+  designation "N52 cube magnet 10 x 10 x 10 mm"
+  sketch plan on xy { cube = rect(10, 10) }
+  cube = extrude(plan, 10)
+  frame face_down = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

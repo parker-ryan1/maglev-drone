@@ -1,0 +1,13 @@
+partdown 2
+part "Balance weight" {
+  material "360 brass"
+  color "#d4a94e"
+  made by turn then drill
+  or made by print, material "PLA", warning "Too light to balance the servo"
+  // Balances the servo at the ring's other side.
+  sketch plan on xy { disc = circle(d: 20) - circle(d: 5.2) }
+  disc = extrude(plan, 5.2)
+  edge = chamfer(edges(disc.top, disc.side(disc.rim)), 0.8)
+  frame outer_face = place(origin: [0, 0, 5.2], z: [0, 0, 1], x: [1, 0, 0])
+  frame inner_face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

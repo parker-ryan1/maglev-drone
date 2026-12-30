@@ -1,0 +1,18 @@
+partdown 2
+part "Magnet rotor" {
+  material "6061-T6"
+  color "#b8bec8"
+  made by machine
+  // Twelve magnets sit in blind pockets, held in by the solid rim outside them.
+  sketch disc_plan on xy { disc = circle(r: 33) }
+  disc = extrude(disc_plan, 11.5)
+  sketch pocket_plan on xy(10.1) { pockets = spin(rect(10.1, 10.1, center: [25, 0]), count: 12) }
+  pockets = cut(pocket_plan, depth: 12)
+  sketch middle_plan on xy(8) { recess = circle(r: 14) }
+  middle = cut(middle_plan, depth: 10)
+  sketch screw_plan on xy(12) { holes = repeat(circle(d: 3.4), at: ring(center: [0, 0], d: 16, count: 4)) + circle(d: 5) }
+  screw_holes = cut(screw_plan, depth: 12)
+  rim_break = chamfer(edges(disc.top, disc.sides), 1)
+  frame top_face = place(origin: [0, 0, 11.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame magnets = spin(place(origin: [25, 0, 0], z: [0, 0, 1], x: [1, 0, 0]), count: 12, about: z)
+}

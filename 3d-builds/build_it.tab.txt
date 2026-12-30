@@ -1,0 +1,754 @@
+{
+ "title": "Build it",
+ "about": "Make the parts and put the drone together",
+ "show": "build",
+ "format": "3.156",
+ "buy": [
+  {
+   "name": "{material} filament, white",
+   "parts": [
+    "tray.part",
+    "deck_end.part",
+    "deck_side.part"
+   ],
+   "note": "About {grams as mass}, for: {parts}",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, orange",
+   "parts": [
+    "pylon_drive.part",
+    "pylon_idle.part",
+    "pod_cover.part"
+   ],
+   "note": "About {grams as mass}, for: {parts}",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, dark blue-gray",
+   "parts": [
+    "duct.part",
+    "top_guard.part"
+   ],
+   "note": "About {grams as mass}, for: {parts}",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, blue",
+   "parts": [
+    "gimbal_ring.part"
+   ],
+   "note": "About {grams as mass}, for: {parts}",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "6061 aluminum plate",
+   "note": "{guideway.length as length} × {guideway.width as length} × {guideway.thick as length}. A waterjet shop usually supplies it.",
+   "count": 1
+  },
+  {
+   "name": "6061 aluminum round bar, 12 mm",
+   "note": "{2 * (guideway.length + guideway.width) + 400 mm as length} in all, for the guard rail and its posts",
+   "count": 1
+  },
+  {
+   "name": "6061 aluminum round bar, 70 mm",
+   "note": "20 mm long, one for each magnet rotor",
+   "count": 4
+  },
+  {
+   "name": "Brass round bar, 20 mm",
+   "note": "15 mm long, for the balance weight",
+   "count": 1
+  },
+  {
+   "name": "M3 heat-set insert, for a 4.2 mm hole",
+   "note": "5 to 6 mm long",
+   "count": 22
+  },
+  {
+   "name": "M3 × 16 socket cap screw",
+   "note": "Hull to decks",
+   "count": 16
+  },
+  {
+   "name": "M3 × 8 socket cap screw",
+   "note": "Pylons, boards and fan motor",
+   "count": 18
+  },
+  {
+   "name": "M3 × 6 socket cap screw",
+   "note": "Hover motors and magnet rotors",
+   "count": 32
+  },
+  {
+   "name": "Self-tapping pan head screw 2.5 × 8",
+   "note": "Pod covers, on top of those for the top guard",
+   "count": 16
+  },
+  {
+   "name": "M5 × 16 socket cap screw",
+   "note": "Guard rail to plate",
+   "count": 8,
+   "inputs": [
+    "guideway.thick = 6 mm"
+   ]
+  },
+  {
+   "name": "Single 30 A speed controller",
+   "note": "For the fan. The 4-in-1 runs only the four hover motors.",
+   "count": 1
+  },
+  {
+   "name": "5 V, 3 A regulator",
+   "note": "Powers the two servos",
+   "count": 1
+  },
+  {
+   "name": "Radio transmitter and receiver",
+   "note": "At least 6 channels",
+   "count": 1
+  },
+  {
+   "name": "Silicone wire and battery connectors",
+   "note": "Thick for battery and motors, thin and very flexible for the tilting parts"
+  },
+  {
+   "name": "LiPo balance charger and fire-resistant charging bag",
+   "count": 1
+  },
+  {
+   "name": "Toughened two-part epoxy"
+  },
+  {
+   "name": "Medium-strength threadlocker"
+  },
+  {
+   "name": "Double-sided foam tape and a hook-and-loop strap"
+  }
+ ],
+ "tools": [
+  "3D printer with a bed of at least 200 × 200 mm",
+  "Soldering iron with an insert tip",
+  "1.5, 2, 2.5, 3 and 4 mm hex keys",
+  "Small Phillips screwdriver",
+  "8 mm nut driver",
+  "Servo tester",
+  "Multimeter",
+  "Magnetic viewing film",
+  "Eye protection"
+ ],
+ "inputs": [
+  "600 mm <= guideway.length <= 1200 mm",
+  "500 mm <= guideway.width <= 1000 mm"
+ ],
+ "making": [
+  {
+   "parts": [
+    "guideway.part"
+   ],
+   "inputs": ["method = Waterjet"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have the plate cut",
+     "note": "Send a waterjet shop the file.\nAsk for a flat plate with the edges broken.",
+     "do": {
+      "tool": "waterjet",
+      "on": "outline"
+     }
+    },
+    {
+     "title": "Drill the rail holes",
+     "note": "The shop can drill these too.",
+     "do": {
+      "tool": "drill_press",
+      "on": "post_holes",
+      "in": "clamps"
+     }
+    },
+    {
+     "title": "Break the top edge",
+     "do": {
+      "tool": "file",
+      "on": "edge"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "guard_rail.part"
+   ],
+   "inputs": ["method = Bend"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Bend the rail and weld it",
+     "note": "A fabrication shop does this best.\nThe posts must land on the plate's holes, so give them the plate.",
+     "do": [
+      {
+       "tool": "bending_machine"
+      },
+      {
+       "tool": "welder",
+       "on": "posts"
+      }
+     ]
+    },
+    {
+     "title": "Drill and tap each post",
+     "note": "Drill 4.2 mm, 14 mm deep, up the middle of each foot.\nTap M5.",
+     "do": {
+      "tool": "tap",
+      "does": "nothing",
+      "on": "posts"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "rotor_cup.part"
+   ],
+   "inputs": ["method = machine"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have the four rotors machined",
+     "note": "Send a CNC shop the file.\nThe pockets must stay blind to the outside: the solid rim is meant to hold the magnets in.",
+     "do": [
+      {
+       "tool": "cnc_mill",
+       "from": "-z"
+      },
+      {
+       "tool": "cnc_mill",
+       "from": "+z"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "balance_weight.part"
+   ],
+   "inputs": ["method = Turn"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn and drill the balance weight",
+     "note": "Drill the hole first, then part it off.",
+     "do": [
+      {
+       "tool": "cnc_lathe"
+      },
+      {
+       "tool": "tailstock_drill",
+       "on": "holes"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Melt in the threaded inserts",
+   "note": "Three in the foot of each pylon, four in the underside of each deck.\nPush slowly until flush. Let them cool before you go on.",
+   "do": [
+    {
+     "tool": "soldering_iron",
+     "does": "nothing",
+     "on": "drive_pylon.insert_holes"
+    },
+    {
+     "tool": "soldering_iron",
+     "does": "nothing",
+     "on": "side_decks[0].insert_holes"
+    }
+   ]
+  },
+  {
+   "title": "Work out the magnet order",
+   "note": "Wear eye protection. Magnets snap together hard: keep them apart, and away from pacemakers and phones.\nMark each magnet's north side.\nGoing round, point north: down, forward, up, back. Repeat three times.\nLay them in dry, and check with viewing film that the open side is much stronger. If not, swap forward and back.",
+   "show": [
+    "engine_a.rotor"
+   ]
+  },
+  {
+   "title": "Glue in the magnets",
+   "note": "Roughen and degrease the pockets.\nBed each magnet in epoxy, flush with the face.\nWeigh the rotors down and leave them for a full day.\nSpin each by hand on a rod, and add a dab of epoxy on the light side.",
+   "moves": [
+    {
+     "add": "engine_a.magnets",
+     "on": "engine_a.rotor",
+     "up": "-z",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "engine_b.magnets",
+     "on": "engine_b.rotor",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "engine_c.magnets",
+     "on": "engine_c.rotor",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "engine_d.magnets",
+     "on": "engine_d.rotor",
+     "from": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Glue the four tray quarters",
+   "note": "Work on a flat surface covered in baking paper.\nEpoxy the seams and press the quarters into a ring.\nThe decks bridge these seams later.",
+   "moves": [
+    {
+     "add": "tray_b",
+     "on": "tray_a",
+     "up": "+z",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": "tray_c",
+     "on": "tray_b",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "tray_d",
+     "on": "tray_a",
+     "from": "-y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Screw in the hover motors",
+   "note": "Feed the wires up through the slot.\nFour M3 × 6 screws each, from the top, with threadlocker.\nCheck that no screw touches the windings.",
+   "moves": [
+    {
+     "add": "engine_a.motor",
+     "on": "tray_a",
+     "up": "-z",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "engine_b.motor",
+     "on": "tray_b",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "engine_c.motor",
+     "on": "tray_c",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "engine_d.motor",
+     "on": "tray_d",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Bolt on the magnet rotors",
+   "note": "Four M3 × 6 screws each, with threadlocker.\nKeep steel tools and screws clear.\nEach must turn freely by hand.",
+   "moves": [
+    {
+     "add": "engine_a.rotor",
+     "on": "engine_a.motor",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "engine_b.rotor",
+     "on": "engine_b.motor",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "engine_c.rotor",
+     "on": "engine_c.motor",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "engine_d.rotor",
+     "on": "engine_d.motor",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Close the four pods",
+   "note": "Four 2.5 × 8 screws each.\nNever run a rotor without its cover.",
+   "moves": [
+    {
+     "add": "engine_a.cover",
+     "on": "tray_a",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "engine_b.cover",
+     "on": "tray_b",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "engine_c.cover",
+     "on": "tray_c",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "engine_d.cover",
+     "on": "tray_d",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Mount the fan motor",
+   "note": "Four M3 × 8 screws from below, with threadlocker.\nThey must not touch the windings.\nLead the wires out through the lower guard, beside a spoke.",
+   "moves": [
+    {
+     "add": "fan_motor",
+     "on": "duct",
+     "up": "+z",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Fit the fan",
+   "note": "Take the nut off the motor. The raised lettering faces up.\nPut the nut back and tighten it.\nTurn it by hand: the tips must clear the duct all round.",
+   "moves": [
+    {
+     "add": "fan",
+     "on": "fan_motor",
+     "from": "+z",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Screw on the top guard",
+   "note": "Leave it on whenever a battery is connected.",
+   "moves": [
+    {
+     "add": "top_guard",
+     "on": "duct",
+     "from": "+z"
+    },
+    {
+     "add": "guard_screws",
+     "on": "top_guard",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Fit the ring's pivot screw and bearing",
+   "note": "The screw goes in from inside the ring. Bond it with a little epoxy, kept off the part that sticks out.\nPress the bearing into the front.",
+   "moves": [
+    {
+     "add": "idle_screw",
+     "on": "ring",
+     "from": "+z",
+     "slide": [
+      60,
+      0,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "front_bearing",
+     "on": "ring",
+     "from": "-y",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Center both servos",
+   "note": "Set each to mid travel with a servo tester.\nDon't turn them again until they're in.",
+   "show": [
+    "side_servo",
+    "ring_servo"
+   ]
+  },
+  {
+   "title": "Hang the duct in the ring",
+   "note": "Lower the duct in with the servo socket at the back, level with the ring.\nPush the servo's shaft into the socket, and drive its two small screws.\nThe shaft must not slip in its socket. If it does, bond it with a drop of thick super glue, kept out of the gears.",
+   "moves": [
+    {
+     "add": "duct",
+     "on": "ring",
+     "from": "+z"
+    },
+    {
+     "add": "ring_servo",
+     "on": "ring",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Fit the front pivot and balance weight",
+   "note": "Put the screw through the weight and the bearing into the duct, with a little epoxy on its tip.\nStop when the play is gone. The duct must still swing freely.",
+   "moves": [
+    {
+     "add": "balance",
+     "on": "front_bearing",
+     "from": "-y"
+    },
+    {
+     "add": "front_screw",
+     "on": "balance",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Fit the pylons to the side decks",
+   "note": "Press the bearing into one pylon.\nScrew the servo into the other, with its wire down the hole.\nThree M3 × 8 screws hold each pylon, from under the deck.",
+   "moves": [
+    {
+     "add": "idle_bearing",
+     "on": "idle_pylon",
+     "from": "+x",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "side_servo",
+     "on": "drive_pylon",
+     "from": "-x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "drive_pylon",
+     "on": "side_decks[0]",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "idle_pylon",
+     "on": "side_decks[1]",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Join the fan to both side decks",
+   "note": "Do this on the bench, before the decks go on the hull.\nSlide the ring's screw into the bearing.\nWith the ring level, slide the other deck on, so that its servo enters the socket.\nCheck that this shaft can't slip either.",
+   "moves": [
+    {
+     "add": "ring",
+     "on": "idle_pylon",
+     "from": "+x"
+    },
+    {
+     "add": "side_decks[0]",
+     "on": "ring",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Fit out the two end decks",
+   "note": "Each board goes under its deck, on four M3 × 8 screws.\nBack: speed controller and red button.\nFront: flight controller and sensor.",
+   "moves": [
+    {
+     "add": "boards[0]",
+     "on": "end_decks[0]",
+     "up": "-z",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "boards[1]",
+     "on": "end_decks[1]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "button",
+     "on": "end_decks[0]",
+     "up": "+z",
+     "from": [
+      0,
+      0.2759,
+      0.9612
+     ]
+    },
+    {
+     "add": "sensor",
+     "on": "end_decks[1]",
+     "from": [
+      0,
+      -0.2759,
+      0.9612
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Set the batteries in the hull",
+   "note": "Leave them unplugged.\nHold each with foam tape and a strap.\nLead both plugs out where you can reach them to charge.\nBoth must be charged to the same voltage before they're ever joined.",
+   "moves": [
+    {
+     "add": "batteries[0]",
+     "on": "tray_a",
+     "from": "+z"
+    },
+    {
+     "add": "batteries[1]",
+     "on": "tray_c",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Lower the fan and side decks on",
+   "note": "Bring all the motor and servo wires out toward the ends.\nThe wires to the ring and duct need a loose loop, enough for full tilt both ways.",
+   "moves": [
+    {
+     "add": "side_decks[1]",
+     "on": "tray_c",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Wire it up",
+   "note": "Get help here if you haven't wired a multirotor before.\nFour hover motors go to the 4-in-1, the fan to its own controller, and the servos to the 5 V regulator.\nThe red button can't carry motor current: use it to switch the controllers' enable input or a rated relay.\nInsulate every joint. Check for shorts with the multimeter.",
+   "show": [
+    "boards",
+    "batteries",
+    "button"
+   ]
+  },
+  {
+   "title": "Lower on the end decks and screw up",
+   "note": "Tuck the wires clear of the rotors and the servo slot.\nSixteen M3 × 16 screws, from underneath. Just snug.",
+   "moves": [
+    {
+     "add": "end_decks[0]",
+     "on": "tray_a",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "end_decks[1]",
+     "on": "tray_c",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Stick on the bumper",
+   "note": "Wipe the hull edge clean.\nRun the strip round over the seam, and trim it to meet.",
+   "moves": [
+    {
+     "add": "bumper",
+     "on": "tray_a",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Bolt the guard rail to the plate",
+   "note": "Eight M5 × 16 screws, up through the plate.\nSet the plate level on a firm table, away from anything steel.",
+   "moves": [
+    {
+     "add": "rail",
+     "on": "plate",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Set up the controls, fan off",
+   "note": "Unplug the fan and hover motors first.\nThe flight controller needs a custom setup: four hover motors, one fan, two servos.\nCheck that both tilts go the right way and stop before 30°.\nCheck that the red button and loss of radio signal both cut every motor.",
+   "do": {
+    "tool": "laptop"
+   }
+  },
+  {
+   "title": "First hover",
+   "note": "Have someone qualified check the build first.\nEye protection on, everyone back, plate clear of loose metal.\nTie the craft down loosely. Raise the rotor speed slowly with the fan off.\nStop at once for any shake or rubbing. Then try a little fan.\nThe plate gets warm.",
+   "moves": [
+    {
+     "add": "tray_a",
+     "on": "plate",
+     "from": "+z"
+    }
+   ]
+  }
+ ],
+ "flexible": [
+  "bumper",
+  "fan"
+ ]
+}

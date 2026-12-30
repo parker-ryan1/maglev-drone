@@ -1,0 +1,15 @@
+partdown 2
+part "Top guard" {
+  material "PETG"
+  color "#2b3440"
+  made by print
+  or made by laser, material "304 stainless"
+
+  // Finger guard over the fan. Gaps stay under 10 mm.
+  sketch guard_plan on xy {
+    guard = circle(r: 18) + (circle(r: 78.5) - circle(r: 72)) + circle(r: 26.8) - circle(r: 25.2) + (circle(r: 35.8) - circle(r: 34.2)) + (circle(r: 44.8) - circle(r: 43.2)) + (circle(r: 53.8) - circle(r: 52.2)) + (circle(r: 62.8) - circle(r: 61.2)) + spin(rect(60, 2.4, center: [44, 0]), count: 6) - repeat(circle(d: 2.6), at: ring(center: [0, 0], d: 153.6, count: 6, start: 30 deg))
+  }
+  guard = extrude(guard_plan, 2.4)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screws = spin(place(origin: [76.8 * cos(30 deg), 76.8 * sin(30 deg), 2.4], z: [0, 0, 1]), count: 6, about: z)
+}

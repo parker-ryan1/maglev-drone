@@ -1,0 +1,547 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "3.156",
+ "physics": 8,
+ "result": "simulated",
+ "about": "Aim the fan and it glides",
+ "place": "lab",
+ "design": {
+  "fixed": true,
+  "loose": [
+   "tray_a"
+  ],
+  "standIns": {
+   "tray_a": [],
+   "tray_b": [],
+   "tray_c": [],
+   "tray_d": [],
+   "side_decks": [],
+   "end_decks": [],
+   "duct": [],
+   "ring": [],
+   "fan": [],
+   "top_guard": [],
+   "fan_motor": [],
+   "drive_pylon": [],
+   "idle_pylon": [],
+   "front_screw": [],
+   "idle_screw": [],
+   "balance": [],
+   "ring_servo": [],
+   "side_servo": [],
+   "guard_screws": [],
+   "front_bearing": [],
+   "idle_bearing": []
+  },
+  "hollow": [
+   "rail",
+   "bumper"
+  ]
+ },
+ "let": {
+  "gap": "engine_a.cover.zmin - plate.zmax",
+  "goal_x": "(plate.length - 32 - bumper.xsize) / 2 - 60",
+  "goal_y": "(plate.width - 32 - bumper.ysize) / 2 - 40"
+ },
+ "props": {
+  "cushion": {
+   "on": "tray_a",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0,
+   "friction": 0.015,
+   "grams": "1 g",
+   "shapes": [
+    {
+     "cylinder": [
+      60,
+      "gap"
+     ],
+     "at": [
+      97,
+      97,
+      "-gap / 2"
+     ]
+    },
+    {
+     "cylinder": [
+      60,
+      "gap"
+     ],
+     "at": [
+      -97,
+      97,
+      "-gap / 2"
+     ]
+    },
+    {
+     "cylinder": [
+      60,
+      "gap"
+     ],
+     "at": [
+      97,
+      -97,
+      "-gap / 2"
+     ]
+    },
+    {
+     "cylinder": [
+      60,
+      "gap"
+     ],
+     "at": [
+      -97,
+      -97,
+      "-gap / 2"
+     ]
+    }
+   ]
+  },
+  "laptop": {
+   "model": "laptop",
+   "at": [
+    -330,
+    "plate.ymax + 190",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    12
+   ]
+  },
+  "mug": {
+   "model": "mug",
+   "at": [
+    -30,
+    "plate.ymax + 110",
+    0
+   ]
+  },
+  "driver": {
+   "model": "screwdriver",
+   "at": [
+    170,
+    "plate.ymax + 90",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    30
+   ]
+  },
+  "notebook": {
+   "model": "notebook",
+   "at": [
+    370,
+    "plate.ymax + 160",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    -12
+   ]
+  },
+  "intake": {
+   "on": "duct",
+   "opacity": 0,
+   "shapes": [
+    {
+     "tube": [
+      [
+       67.5,
+       0,
+       150
+      ],
+      [
+       47.25,
+       0,
+       80
+      ],
+      [
+       45,
+       0,
+       30
+      ]
+     ],
+     "d": [
+      34,
+      26,
+      18
+     ],
+     "flow": 900,
+     "ghost": true,
+     "color": "#8fd8ff",
+     "opacity": 0.35
+    },
+    {
+     "tube": [
+      [
+       -33,
+       58.5,
+       150
+      ],
+      [
+       -23.1,
+       40.95,
+       80
+      ],
+      [
+       -22,
+       39,
+       30
+      ]
+     ],
+     "d": [
+      34,
+      26,
+      18
+     ],
+     "flow": 900,
+     "ghost": true,
+     "color": "#8fd8ff",
+     "opacity": 0.35
+    },
+    {
+     "tube": [
+      [
+       -33,
+       -58.5,
+       150
+      ],
+      [
+       -23.1,
+       -40.95,
+       80
+      ],
+      [
+       -22,
+       -39,
+       30
+      ]
+     ],
+     "d": [
+      34,
+      26,
+      18
+     ],
+     "flow": 900,
+     "ghost": true,
+     "color": "#8fd8ff",
+     "opacity": 0.35
+    }
+   ]
+  }
+ },
+ "air": {},
+ "joints": {
+  "fan_spin": {
+   "sound": "motor"
+  },
+  "tilt_front_back": {
+   "sound": "motor"
+  },
+  "tilt_left_right": {
+   "sound": "motor"
+  }
+ },
+ "camera": {
+  "from": [
+   -24,
+   24
+  ],
+  "at": [
+   0,
+   0,
+   60
+  ],
+  "span": 980
+ },
+ "electronics": {
+  "sensors": {
+   "head": {
+    "tilt": "tray_a"
+   },
+   "spot": {
+    "track": "bumper",
+    "from": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "loop": {},
+  "outputs": [
+   {
+    "motor": "tilt_left_right",
+    "to": "30 * bx",
+    "speed": 120,
+    "most": "0.3 N·m"
+   },
+   {
+    "motor": "tilt_front_back",
+    "to": "-30 * by",
+    "speed": 120,
+    "most": "0.3 N·m"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "title": "Aim the fan",
+   "seconds": 12,
+   "expect": [
+    "tray_a stays upright"
+   ],
+   "inputs": [
+    "plate.length >= 600 mm",
+    "plate.width >= 500 mm"
+   ],
+   "electronics": {
+    "loop": {
+     "ax": "aim_x",
+     "ay": "aim_y",
+     "bx": "ax * cos(head.heading) + ay * sin(head.heading)",
+     "by": "ay * cos(head.heading) - ax * sin(head.heading)"
+    }
+   },
+   "steps": [
+    {
+     "t": 0.2,
+     "for": 1,
+     "spin": "fan_spin",
+     "spinSpeed": "rpm"
+    },
+    {
+     "t": 0.2,
+     "for": 0.8,
+     "change": "intake",
+     "opacity": 1
+    },
+    {
+     "t": 1.5,
+     "for": 0.05,
+     "set": "aim_x",
+     "to": 1,
+     "button": "Aim right"
+    },
+    {
+     "t": 1.5,
+     "for": 0.05,
+     "set": "aim_y",
+     "to": 0
+    },
+    {
+     "t": 3.8,
+     "for": 0.05,
+     "set": "aim_x",
+     "to": -1,
+     "button": "Aim left"
+    },
+    {
+     "t": 3.8,
+     "for": 0.05,
+     "set": "aim_y",
+     "to": 0
+    },
+    {
+     "t": 6.4,
+     "for": 0.05,
+     "set": "aim_x",
+     "to": 0,
+     "button": "Aim back"
+    },
+    {
+     "t": 6.4,
+     "for": 0.05,
+     "set": "aim_y",
+     "to": 1
+    },
+    {
+     "t": 8.4,
+     "for": 0.05,
+     "set": "aim_x",
+     "to": 0,
+     "button": "Aim front"
+    },
+    {
+     "t": 8.4,
+     "for": 0.05,
+     "set": "aim_y",
+     "to": -1
+    },
+    {
+     "t": 10.2,
+     "for": 0.05,
+     "set": "aim_x",
+     "to": 0,
+     "button": "Level fan"
+    },
+    {
+     "t": 10.2,
+     "for": 0.05,
+     "set": "aim_y",
+     "to": 0
+    }
+   ]
+  },
+  {
+   "title": "Fly to spot",
+   "seconds": 14,
+   "expect": [
+    "tray_a stays upright"
+   ],
+   "inputs": [
+    "plate.length >= 600 mm",
+    "plate.width >= 500 mm"
+   ],
+   "props": {
+    "spot": {
+     "on": "plate",
+     "at": [
+      0,
+      0,
+      "plate.thick + 0.5"
+     ],
+     "shapes": [
+      {
+       "lathe": [
+        [
+         46,
+         0
+        ],
+        [
+         60,
+         0
+        ],
+        [
+         60,
+         1
+        ],
+        [
+         46,
+         1
+        ],
+        [
+         46,
+         0
+        ]
+       ],
+       "ghost": true,
+       "color": "#35c8ff",
+       "finish": "glow"
+      }
+     ]
+    }
+   },
+   "electronics": {
+    "loop": {
+     "ex": "goal_u * goal_x - spot.x",
+     "ey": "goal_v * goal_y - spot.y",
+     "vx": "smooth(rate(spot.x), 0.05)",
+     "vy": "smooth(rate(spot.y), 0.05)",
+     "ax": "clamp(ex / 100 - vx / 90, -1, 1)",
+     "ay": "clamp(ey / 100 - vy / 90, -1, 1)",
+     "bx": "ax * cos(head.heading) + ay * sin(head.heading)",
+     "by": "ay * cos(head.heading) - ax * sin(head.heading)"
+    },
+    "outputs": [
+     {
+      "motor": "tilt_left_right",
+      "to": "30 * bx",
+      "speed": 120,
+      "most": "0.3 N·m"
+     },
+     {
+      "motor": "tilt_front_back",
+      "to": "-30 * by",
+      "speed": 120,
+      "most": "0.3 N·m"
+     },
+     {
+      "change": "spot",
+      "shift": [
+       "goal_u * goal_x",
+       "goal_v * goal_y",
+       0
+      ]
+     }
+    ]
+   },
+   "steps": [
+    {
+     "t": 0.2,
+     "for": 1,
+     "spin": "fan_spin",
+     "spinSpeed": "rpm"
+    },
+    {
+     "t": 0.2,
+     "for": 0.8,
+     "change": "intake",
+     "opacity": 1
+    },
+    {
+     "t": 1.5,
+     "for": 0.05,
+     "set": "goal_u",
+     "to": 1,
+     "button": "Go right"
+    },
+    {
+     "t": 1.5,
+     "for": 0.05,
+     "set": "goal_v",
+     "to": 0
+    },
+    {
+     "t": 5,
+     "for": 0.05,
+     "set": "goal_u",
+     "to": -1,
+     "button": "Go to far corner"
+    },
+    {
+     "t": 5,
+     "for": 0.05,
+     "set": "goal_v",
+     "to": 1
+    },
+    {
+     "t": 9.5,
+     "for": 0.05,
+     "set": "goal_u",
+     "to": 0,
+     "button": "Come home"
+    },
+    {
+     "t": 9.5,
+     "for": 0.05,
+     "set": "goal_v",
+     "to": 0
+    }
+   ]
+  }
+ ],
+ "sliders": [
+  {
+   "name": "Fan speed",
+   "id": "rpm",
+   "range": [
+    "3000 rpm",
+    "9000 rpm"
+   ],
+   "value": "7000 rpm",
+   "step": "500 rpm",
+   "shownAs": "spin (rpm)"
+  }
+ ]
+}

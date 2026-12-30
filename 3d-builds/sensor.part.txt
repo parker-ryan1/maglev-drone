@@ -1,0 +1,14 @@
+partdown 2
+part "Front sensor" {
+  mass 9 g
+  color "#14202b"
+  bought
+  designation "16 mm bezel time-of-flight distance sensor"
+  sketch plan on xy(-13) { barrel = circle(d: 16) }
+  barrel = extrude(plan, 16)
+  sketch bezel_plan on xy(0.6) { bezel = circle(d: 20) }
+  bezel = extrude(bezel_plan, 2.4)
+  dome = fillet(edges(bezel.top, bezel.sides), 2)
+  color bezel.sides "#c9ced6"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

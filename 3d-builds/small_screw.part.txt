@@ -1,0 +1,15 @@
+partdown 2
+part "Guard screw" {
+  material "304 stainless"
+  color "#c9ced6"
+  bought
+  designation "Self-tapping pan head screw 2.5 x {length}"
+  param length: length = 8 in 6..12 "Length"
+  sketch head_plan on xy { head = circle(d: 4.5) }
+  head = extrude(head_plan, 1.5)
+  soft = fillet(edges(head.top, head.sides), 0.8)
+  socket = hole(head.top, at: [0, 0], d: 1.5, depth: 0.8)
+  sketch shank_plan on xy { shank = circle(d: 2.05) }
+  shank = extrude(shank_plan, length, down: true)
+  frame under_head = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

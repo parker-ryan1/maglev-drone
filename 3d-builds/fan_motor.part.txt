@@ -1,0 +1,21 @@
+partdown 2
+part "Fan motor" {
+  mass 34 g
+  color "#8a8f98"
+  bought
+  designation "2306 brushless motor, 1750 KV, M5 shaft"
+  sketch base_plan on xy { base = circle(d: 27) }
+  base = extrude(base_plan, 5)
+  sketch core_plan on xy(5) { core = circle(d: 22) }
+  core = extrude(core_plan, 2)
+  sketch bell_plan on xy(7) { bell = circle(d: 28.5) }
+  bell = extrude(bell_plan, 13)
+  bell_rim = fillet(edges(bell.top, bell.sides), 2)
+  sketch shaft_plan on xy(19) { shaft = circle(d: 4.9) }
+  shaft = extrude(shaft_plan, 12.5)
+  sketch nut_plan on xy(28.1) { nut = ngon(6, across: 8) }
+  nut = extrude(nut_plan, 4)
+  sketch thread_plan on xy(1) { holes = repeat(circle(d: 3), at: ring(center: [0, 0], d: 16, count: 4)) }
+  mount_holes = cut(thread_plan, depth: 2)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 2
+assembly "Hover engine" {
+  use cover = part("pod_cover.part")
+  use motor = part("hover_motor.part")
+  use rotor = part("rotor_cup.part")
+  use magnets = part("magnet.part", copies: 12)
+  joint spin = revolute(cover.motor_mount, motor.mount, same_way: true, limit: 0..360 deg)
+  joint rotor_bolts = fixed(motor.bell_face, rotor.top_face, same_way: true)
+  joint magnet_glue = fixed(rotor.magnets, magnets.face_down, same_way: true)
+}

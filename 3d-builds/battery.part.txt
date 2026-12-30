@@ -1,0 +1,11 @@
+partdown 2
+part "Battery pack" {
+  mass 130 g
+  color "#3a4a5c"
+  bought
+  designation "3S 11.1 V 1500 mAh LiPo, about 72 x 35 x 22 mm"
+  sketch plan on xy(17) { brick = rect(35, 72, center: [125.5, 0], corner: 3) }
+  brick = extrude(plan, 22)
+  soft = fillet(edges(brick.top, brick.sides) + edges(brick.bottom, brick.sides), 2)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,30 @@
+partdown 2
+part "Drive pylon" {
+  material "PETG"
+  color "#ff6b2c"
+  made by print
+  or made by print(process: "SLS"), material "PA12"
+
+  // Swept fin that carries one end of the gimbal's pivot.
+  sketch side_view on xz {
+    fin = path([104, 46], line([163, 46]), line([163, 47.5]), arc([122, 86], through: [147, 69]), line([110, 86]), arc([104, 80], center: [110, 80], way: ccw))
+  }
+  fin = extrude(side_view, 40, both: true)
+  // Tapered to a tail, seen from above.
+  sketch plan on xy(40) {
+    outline = path([100, -20], line([124, -20]), arc([164, -6], through: [146, -16]), line([164, 6]), arc([124, 20], through: [146, 16]), line([100, 20]))
+  }
+  taper = cut(plan, outside: true)
+  soft_top = fillet(edges(fin.sides.near([140, 0, 74.5]), taper), 3)
+  // The servo slides in from the fan side, and its ears screw to that face.
+  sketch pocket_plan on yz(122) { pocket = rect(23.4, 12.6, center: [-5.7, 72]) }
+  servo_pocket = cut(pocket_plan, depth: 20)
+  sketch ear_plan on yz(114) { holes = repeat(circle(d: 1.7), at: [[-19.6, 72], [8.2, 72]]) }
+  ear_holes = cut(ear_plan, depth: 12)
+  sketch wire_plan on xy(70) { hole = circle(d: 6, center: [119, -7]) }
+  wire_way = cut(wire_plan, depth: 30)
+  frame servo_seat = place(origin: [104, 0, 72], z: [-1, 0, 0], x: [0, 1, 0])
+  sketch insert_plan on xy(53) { holes = repeat(circle(d: 4.2), at: [[112, 14], [112, -14], [148, 0]]) }
+  insert_holes = cut(insert_plan, depth: 10)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,37 @@
+partdown 2
+part "Side deck" {
+  material "PETG"
+  color "#e9ecef"
+  made by print
+  or made by print(process: "SLS"), material "PA12"
+
+  param wall: length = 2.4 in 1.6..4 "Wall thickness"
+  // Domed top of the hull, one quarter of a turn, centered on +X.
+  frame start_plane = place(origin: [0, 0, 0], z: [-1, -1, 0], x: [1, -1, 0])
+  sketch hull_section on start_plane {
+    outline = path([98, 34], line([180, 34]), line([180, 38]), arc([112, 58], through: [150, 53]), arc([98, 50], through: [101.5, 55.8]))
+  }
+  hull = revolve(hull_section, axis: y, angle: -90 deg)
+  // Flat saddle for the pylon.
+  sketch saddle_plan on xy(62) { saddle = rect(80, 40.6, center: [136, 0]) }
+  saddle = cut(saddle_plan, depth: 16)
+  hollow = shell(open: hull.bottom + hull.start + hull.end, wall: wall)
+  // Posts that take the screws from the tray.
+  let inner_pts = mirrored([[107 * cos(22 deg), 107 * sin(22 deg)]], across: x)
+  let outer_pts = mirrored([[166 * cos(14 deg), 166 * sin(14 deg)]], across: x)
+  sketch inner_plan on xy(34) { posts = repeat(circle(d: 9), at: inner_pts) }
+  inner_posts = extrude(inner_plan, 20)
+  sketch outer_plan on xy(34) { posts = repeat(circle(d: 9), at: outer_pts) }
+  outer_posts = extrude(outer_plan, 10)
+  sketch insert_plan on xy(42) { holes = repeat(circle(d: 4.2), at: inner_pts) + repeat(circle(d: 4.2), at: outer_pts) }
+  insert_holes = cut(insert_plan, depth: 9)
+  // Louvres that let heat out over the rotor motors.
+  sketch louvre_plan on xy(62) {
+    slits = turn(slot(from: [122, 0], to: [156, 0], width: 3), 28 deg) + turn(slot(from: [122, 0], to: [156, 0], width: 3), 32 deg) + turn(slot(from: [122, 0], to: [156, 0], width: 3), 36 deg) + turn(slot(from: [122, 0], to: [156, 0], width: 3), -28 deg) + turn(slot(from: [122, 0], to: [156, 0], width: 3), -32 deg) + turn(slot(from: [122, 0], to: [156, 0], width: 3), -36 deg)
+  }
+  louvres = cut(louvre_plan, depth: 24)
+  sketch pylon_holes_plan on xy(50) { holes = repeat(circle(d: 3.4), at: [[112, 14], [112, -14], [148, 0]]) + circle(d: 8, center: [119, -7]) }
+  pylon_holes = cut(pylon_holes_plan, depth: 10)
+  frame saddle_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

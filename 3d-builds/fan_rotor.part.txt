@@ -1,0 +1,19 @@
+partdown 2
+part "Five-blade fan" {
+  // rough: a bought ducted-fan propeller, 139 mm across; the blade shape is a stand-in.
+  mass 9 g
+  color "#ff6b2c"
+  bought
+  designation "5-blade ducted propeller, 5.5 inch, M5 bore"
+
+  sketch hub_plan on xy(4) { hub = circle(d: 17) }
+  hub = extrude(hub_plan, 8)
+  let foil = formula(c, a, is: turn(path([-c / 2, 0], arc([c / 2, 0], through: [0, -0.01 * c]), arc([-c / 2, 0], through: [0, 0.11 * c])), a))
+  sketch root on yz(6) { outline = move(foil(15, 32 deg), by: [0, 8]) }
+  sketch middle on yz(38) { outline = move(foil(23, 21 deg), by: [0, 8]) }
+  sketch tip on yz(69.5) { outline = move(foil(17, 13 deg), by: [0, 8]) }
+  blade = loft([root, middle, tip])
+  blades = spin(blade, count: 5, about: z)
+  bore = hole(hub.top, at: [0, 0], d: 5)
+  frame axle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

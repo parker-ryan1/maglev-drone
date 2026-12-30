@@ -1,0 +1,21 @@
+partdown 2
+part "Pod cover" {
+  material "PETG"
+  color "#ff6b2c"
+  made by print
+  or made by print(process: "SLS"), material "PA12"
+  // Closed floor that keeps fingers and loose metal away from the spinning magnets.
+  let ears = plot(t, from: 0, to: 3, count: 4, at: [41 * cos([100, 170, 280, 350][round(t)] * 1 deg), 41 * sin([100, 170, 280, 350][round(t)] * 1 deg)])
+  sketch plan on xy { disc = circle(r: 38.5) + repeat(circle(d: 7.5), at: ears) }
+  disc = extrude(plan, 2.4)
+  // Shallow recess, so the craft lands on the outer rim.
+  sketch recess_plan on xy(1) { recess = circle(r: 32) }
+  recess = cut(recess_plan, depth: 2)
+  sketch hole_plan on xy(3) { holes = repeat(circle(d: 2.6), at: ears) }
+  screw_holes = cut(hole_plan, depth: 4)
+  sketch head_plan on xy(1.3) { heads = repeat(circle(d: 5), at: ears) }
+  head_recesses = cut(head_plan, depth: 2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hull = place(origin: [0, 0, 34], z: [0, 0, 1], x: [1, 0, 0])
+  frame motor_mount = place(origin: [0, 0, 31], z: [0, 0, 1], x: [1, 0, 0])
+}

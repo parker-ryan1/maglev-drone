@@ -1,0 +1,14 @@
+partdown 2
+part "Guard rail" {
+  material "6061-T6"
+  color "#ff6b2c"
+  made by bend then weld
+  // Stops the craft from gliding off the edge. It meets the soft bumper.
+  use plate = part("guideway.part")
+  let x = plate.length / 2 - 16
+  let y = plate.width / 2 - 16
+  rail = tube(along: [[0, -y, 40], [x, -y, 40], [x, y, 40], [-x, y, 40], [-x, -y, 40], [0, -y, 40]], d: 12, bend: 50)
+  sketch post_plan on xy { posts = repeat(circle(d: 12), at: [[x - 34, y], [0, y], [-x + 34, y], [-x + 34, -y], [0, -y], [x - 34, -y], [x, 0], [-x, 0]]) }
+  posts = extrude(post_plan, 38)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

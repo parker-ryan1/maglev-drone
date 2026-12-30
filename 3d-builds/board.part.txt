@@ -1,0 +1,12 @@
+partdown 2
+part "Control board" {
+  mass 18 g
+  color "#1d6b4a"
+  bought
+  designation "30.5 mm stack board: flight controller at the front, 4-in-1 speed controller at the back"
+  sketch plan on xy { board = rect(37, 37, corner: 3) - repeat(circle(d: 3.2), at: grid(center: [0, 0], count: [2, 2], step: [30.5, 30.5])) }
+  board = extrude(plan, 1.6, down: true)
+  sketch chip_plan on xy { chips = rect(10, 10, center: [-3, 2]) + rect(6, 4, center: [8, -6]) + rect(5, 5, center: [7, 8]) }
+  chips = extrude(chip_plan, 1.4)
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
